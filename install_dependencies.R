@@ -1,34 +1,79 @@
 # ==============================================================================
 # install_dependencies.R
-# Reproducible R environment setup for LC_ACLF_Succinylation (tested on R 4.5.2)
-# Run once prior to executing 01_scripts/01_StrategyA_Fig1.R through 05_*.R
+# Installs all CRAN, Bioconductor, and GitHub R packages required across
+# scripts 01 through 09 (tested on R 4.5.2).
 # ==============================================================================
 
-# 1. CRAN packages
+options(repos = c(CRAN = "https://cloud.r-project.org"))
+
 cran_pkgs <- c(
-  "dplyr", "tidyr", "ggplot2", "ggrepel", "pheatmap", "gtable", "patchwork",
-  "Matrix", "viridis", "png", "R.utils", "hdf5r", "glmnet", "randomForest",
-  "e1071", "pROC", "Seurat", "harmony", "WGCNA", "remotes", "BiocManager"
+  "BiocManager",
+  "remotes",
+  "dplyr",
+  "tidyr",
+  "stringr",
+  "Matrix",
+  "ggplot2",
+  "ggrepel",
+  "gtable",
+  "patchwork",
+  "scales",
+  "pheatmap",
+  "viridis",
+  "png",
+  "R.utils",
+  "hdf5r",
+  "glmnet",
+  "randomForest",
+  "e1071",
+  "pROC",
+  "Seurat",
+  "harmony",
+  "WGCNA"
 )
-missing_cran <- setdiff(cran_pkgs, rownames(installed.packages()))
-if (length(missing_cran) > 0) install.packages(missing_cran)
 
-# 2. Bioconductor packages
 bioc_pkgs <- c(
-  "GEOquery", "limma", "sva", "AnnotationDbi", "org.Hs.eg.db",
-  "hgu133a2.db", "illuminaHumanv3.db", "hgu219.db",
-  "clusterProfiler", "UCell", "ComplexHeatmap"
+  "Biobase",
+  "GEOquery",
+  "limma",
+  "sva",
+  "AnnotationDbi",
+  "org.Hs.eg.db",
+  "hgu133a2.db",
+  "illuminaHumanv3.db",
+  "hgu219.db",
+  "clusterProfiler",
+  "UCell",
+  "BiocParallel",
+  "ComplexHeatmap"
 )
-missing_bioc <- setdiff(bioc_pkgs, rownames(installed.packages()))
-if (length(missing_bioc) > 0) BiocManager::install(missing_bioc, ask = FALSE, update = FALSE)
 
-# 3. GitHub packages (hdWGCNA & CellChat v2)
+install_if_missing_cran <- function(pkgs) {
+  missing <- pkgs[!vapply(pkgs, requireNamespace, logical(1), quietly = TRUE)]
+  if (length(missing) > 0) {
+    message("Installing CRAN packages: ", paste(missing, collapse = ", "))
+    install.packages(missing, dependencies = TRUE)
+  }
+}
+
+install_if_missing_bioc <- function(pkgs) {
+  missing <- pkgs[!vapply(pkgs, requireNamespace, logical(1), quietly = TRUE)]
+  if (length(missing) > 0) {
+    message("Installing Bioconductor packages: ", paste(missing, collapse = ", "))
+    BiocManager::install(missing, update = FALSE, ask = FALSE)
+  }
+}
+
+install_if_missing_cran(cran_pkgs)
+install_if_missing_bioc(bioc_pkgs)
+
+# GitHub packages: hdWGCNA & CellChat v2
 if (!requireNamespace("hdWGCNA", quietly = TRUE)) {
-  remotes::install_github("smorabit/hdWGCNA", upgrade = "never")
+  remotes::install_github("smorabit/hdWGCNA", ref = "dev", upgrade = "never")
 }
 if (!requireNamespace("CellChat", quietly = TRUE)) {
   remotes::install_github("jinworks/CellChat", upgrade = "never")
 }
 
-message("All R package dependencies are installed. Session summary:")
+message("All required packages checked/installed. Session info:")
 print(sessionInfo())

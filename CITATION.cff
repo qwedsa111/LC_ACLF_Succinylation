@@ -1,38 +1,54 @@
 cff-version: 1.2.0
-message: "If you use this analysis pipeline, please cite it using the metadata below."
+message: "If you use this analysis pipeline or scripts, please cite the archived software release and associated BMC Genomics manuscript as below."
 type: software
-title: "LC_ACLF_Succinylation: Multi-Omics Analysis Pipeline for Lysine Succinylation in Liver Cirrhosis and ACLF"
-version: "1.0.0"
-date-released: "2026-12-13"
-license: MIT
+title: "LC_ACLF_Succinylation: Multi-omics analysis pipeline for succinylome-mapped transcriptional remodeling in human liver cirrhosis and ACLF"
+abstract: >-
+  Reproducible R analysis pipeline integrating six human liver GEO multi-omics
+  cohorts across bulk microarrays (GSE25097, GSE14323, GSE89377, GSE139602),
+  single-cell RNA-seq (GSE136103), and 10x Visium CytAssist spatial
+  transcriptomics with 31-plex proteomics (GSE278662), including batch-blocked
+  limma, background-matched GO enrichment (10,699-gene universe), zero-ComBat
+  cross-cohort Ridge validation, single-cell/spatial negative-control
+  permutation benchmarking, donor-level exact tests, hdWGCNA, and CellChat v2.
 authors:
   - family-names: "Chen"
     given-names: "Tiantian"
     affiliation: "Department of Cardiothoracic Surgery, The Third Affiliated Hospital of Sun Yat-sen University, Guangzhou, China"
   - family-names: "Sui"
     given-names: "Xin"
-    affiliation: "Department of Surgical Intensive Care, The Third Affiliated Hospital of Sun Yat-sen University, Guangzhou, China"
     email: "suixin8@mail.sysu.edu.cn"
+    affiliation: "Department of Surgical Intensive Care, The Third Affiliated Hospital of Sun Yat-sen University, Guangzhou, China"
   - family-names: "Yi"
     given-names: "Huimin"
-    affiliation: "Department of Surgical Intensive Care, The Third Affiliated Hospital of Sun Yat-sen University, Guangzhou, China"
     email: "yihmin@hotmail.com"
+    affiliation: "Department of Surgical Intensive Care, The Third Affiliated Hospital of Sun Yat-sen University, Guangzhou, China"
+version: "2.0.0"
+date-released: "2026-12-14"
+license: MIT
+repository-code: "https://github.com/qwedsa111/LC_ACLF_Succinylation"
+url: "https://github.com/qwedsa111/LC_ACLF_Succinylation"
+identifiers:
+  - description: "Zenodo permanent software archive"
+    type: doi
+    value: "10.5281/zenodo.25144798"
 keywords:
-  - liver cirrhosis
-  - acute-on-chronic liver failure
-  - lysine succinylation
-  - machine learning
-  - single-cell RNA sequencing
-  - hdWGCNA
-  - CellChat
-  - spatial transcriptomics
-  - spatial proteomics
-abstract: >-
-  Reproducible R pipeline integrating bulk microarray cohorts (GSE25097, GSE14323,
-  GSE89377, GSE139602), human hepatic non-parenchymal scRNA-seq (GSE136103), and
-  10x Visium CytAssist spatial transcriptomics and 31-plex spatial proteomics
-  (GSE278662) to investigate lysine succinylation-associated transcriptional
-  remodeling across human liver cirrhosis and ACLF.
-# After archiving a GitHub Release on Zenodo, uncomment and fill your live URL and Zenodo DOI:
-# repository-code: "https://github.com/<your-username>/LC_ACLF_Succinylation"
-# doi: "10.5281/zenodo.<your-record-id>"
+  - "liver cirrhosis"
+  - "acute-on-chronic liver failure"
+  - "lysine succinylation"
+  - "multi-omics"
+  - "single-cell RNA-seq"
+  - "spatial transcriptomics"
+  - "machine learning"
+  - "BMC Genomics"
+preferred-citation:
+  type: article
+  title: "Integrative bulk, single-cell, and spatial multi-omics reveals mitochondrial succinylome-mapped transcriptional downregulation and stromal-endothelial activation across liver cirrhosis and acute-on-chronic liver failure"
+  authors:
+    - family-names: "Chen"
+      given-names: "Tiantian"
+    - family-names: "Sui"
+      given-names: "Xin"
+    - family-names: "Yi"
+      given-names: "Huimin"
+  journal: "BMC Genomics"
+  year: 2026
